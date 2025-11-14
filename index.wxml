@@ -2,7 +2,7 @@
   <rlab-nav title="RouteLab" back="{{false}}"></rlab-nav>
 
   <view wx:if="{{!networkConnected}}" class="banner banner--offline">
-    <text>当前网络不可用，轨迹会在恢复后自动同 ?/text>
+    <text>当前网络不可用，轨迹会在恢复后自动同步</text>
   </view>
 
   <view class="tab-bar">
@@ -24,7 +24,7 @@
       <view class="home-fold">
       <view class="card card--weather">
         <view class="card__head">
-          <text class="card__title">今日天气与建 ?/text>
+          <text class="card__title">今日天气与建议</text>
           <button
             class="pill-button"
             size="mini"
@@ -57,7 +57,7 @@
               <text class="weather__metric-value">{{weather.humidityText}}</text>
             </view>
             <view class="weather__metric">
-              <text class="weather__metric-label">风 ?/text>
+              <text class="weather__metric-label">风力</text>
               <text class="weather__metric-value">{{weather.windText}}</text>
             </view>
             <view class="weather__metric">
@@ -67,7 +67,7 @@
           </view>
         </view>
         <view wx:elif="{{weather.loading}}" class="weather__empty">
-          <text>正在定位并获取天 ?..</text>
+          <text>正在定位并获取天气...</text>
         </view>
         <view wx:else class="weather__empty">
           <text>{{weather.error}}</text>
@@ -78,10 +78,10 @@
         <view class="hero__top">
           <view class="hero__titles">
             <text class="hero__eyebrow">今日概览</text>
-            <text class="hero__title">开启校园轨 ?/text>
-            <text class="hero__desc">已积 ?{{overview.todayDistance}} · {{overview.todayDuration}}</text>
+            <text class="hero__title">开启校园轨迹</text>
+            <text class="hero__desc">已积累 {{overview.todayDistance}} · {{overview.todayDuration}}</text>
           </view>
-          <button class="btn btn--primary" bindtap="handleNavigateRecord">开始记 ?/button>
+          <button class="btn btn--primary" bindtap="handleNavigateRecord">开始记录</button>
         </view>
         <view class="hero__stats">
           <view class="hero__stat">
@@ -110,7 +110,7 @@
         <view class="history__header">
           <text class="card__title">历史轨迹</text>
           <button class="pill-button" size="mini" loading="{{historySyncing}}" bindtap="handleHistorySync">
-            {{historySyncing ? '同步 ? : '同步云端'}}
+            {{historySyncing ? '同步中' : '同步云端'}}
           </button>
         </view>
         <scroll-view scroll-x class="history__filters">
@@ -152,7 +152,7 @@
               </view>
               <view class="history-route__path">
                 <text>{{item.startLabel}}</text>
-                <text class="history-route__arrow"> ?/text>
+                <text class="history-route__arrow">→</text>
                 <text>{{item.endLabel}}</text>
               </view>
               <view class="history-route__footer">
@@ -160,7 +160,7 @@
                 <text>｜{{item.weekLabel}} {{item.timeRange}}</text>
               </view>
               <view class="history-route__extra" wx:if="{{item.photosCount}}">
-                <text>{{item.photosCount}} 张照 ?/text>
+                <text>{{item.photosCount}} 张照片</text>
               </view>
               <view class="history-route__date">
                 <text>{{item.startDate}}</text>
@@ -226,15 +226,17 @@
 
   <view class="permission-mask" wx:if="{{showLocationPrompt}}">
     <view class="permission-dialog">
-      <text class="permission-dialog__title">需要开启定位权 ?/text>
+      <text class="permission-dialog__title">需要开启定位权限</text>
       <text class="permission-dialog__desc">
-        RouteLab 需要使用定位以获取天气建议，并准确记录校园轨迹，请允许使用位置信息 ?      </text>
+        RouteLab 需要使用定位以获取天气建议，并准确记录校园轨迹，请允许使用位置信息。
+      </text>
       <view class="permission-dialog__actions">
         <button
           class="permission-dialog__btn permission-dialog__btn--primary"
           bindtap="handleRequestLocationAuthorize"
         >
-          去授 ?        </button>
+          去授权
+        </button>
         <button class="permission-dialog__btn" bindtap="handleOpenLocationSetting">
           打开设置
         </button>
